@@ -16,6 +16,9 @@ DebounceSlot g_directSlots[HubPins::kDirectButtonCount];
 bool g_initialized = false;
 
 bool readPressed(const uint8_t pin) {
+  if (pin == HubPins::kPaddleLeft) {
+    return digitalRead(pin) == HIGH;
+  }
   return digitalRead(pin) == LOW;
 }
 

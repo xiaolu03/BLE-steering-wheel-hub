@@ -493,7 +493,7 @@ void buildRightRawNormalized(const ShiftSignals& signals, bool raw[kRStateCount]
   raw[kRLeft] = signals.left;
   raw[kRRight] = signals.right;
   raw[kRPress] = false;
-  raw[kRPaddle] = signals.paddle;
+  raw[kRPaddle] = !signals.paddle;
   raw[kRBtn1] = signals.btn1;
   raw[kRBtn2] = signals.btn2;
   raw[kRBtn3] = signals.btn3;
