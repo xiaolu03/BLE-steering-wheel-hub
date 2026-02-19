@@ -20,6 +20,10 @@
 #define DEBUG_PULSE_MS 20
 #endif
 
+#ifndef HUB_VERBOSE_UART
+#define HUB_VERBOSE_UART 0
+#endif
+
 namespace {
 
 BLEDis g_bleDis;
@@ -36,6 +40,7 @@ constexpr uint32_t kDefaultPulseMs = DEBUG_PULSE_MS;
 constexpr uint32_t kDebugBatteryPushIntervalMs = 10000;
 constexpr size_t kCmdBufferSize = 64;
 constexpr bool kEnableShiftSlave = (ENABLE_SHIFT_SLAVE != 0);
+constexpr bool kVerboseUartAuto = (HUB_VERBOSE_UART != 0);
 
 enum RightStateIndex : uint8_t {
   kRUp = 0,
@@ -735,15 +740,19 @@ void loop() {
   if (buttonsChanged) {
     g_lastButtons = buttons;
     g_reportDirty = true;
-    uartPrintButtons();
+    if (kVerboseUartAuto) {
+      uartPrintButtons();
+    }
   }
 
   const bool connected = Bluefruit.connected();
   if (connected && !g_wasConnected) {
     g_reportDirty = true;
-    uartPrintln("DBG connected");
-    uartPrintln("CMD help|bat|keys|shift|shiftbits|map|map set <sig> <bit>|map def|pl [0|1]|shiftscan [0|1]|encstat|encclr|pulse [ms]|beep <hz> <ms>");
-    uartPrintBattery();
+    if (kVerboseUartAuto) {
+      uartPrintln("DBG connected");
+      uartPrintln("CMD help|bat|keys|shift|shiftbits|map|map set <sig> <bit>|map def|pl [0|1]|shiftscan [0|1]|encstat|encclr|pulse [ms]|beep <hz> <ms>");
+      uartPrintBattery();
+    }
   }
   if (!connected && g_wasConnected) {
   }
@@ -755,7 +764,7 @@ void loop() {
 
   if (connected) {
     processBleUartRx();
-    if (static_cast<uint32_t>(now - g_lastDebugBatteryPushAt) >= kDebugBatteryPushIntervalMs) {
+    if (kVerboseUartAuto && static_cast<uint32_t>(now - g_lastDebugBatteryPushAt) >= kDebugBatteryPushIntervalMs) {
       g_lastDebugBatteryPushAt = now;
       uartPrintBattery();
     }
