@@ -1,0 +1,35 @@
+# Hardware / Documentation License
+
+Except where otherwise noted, the following contents of this repository are licensed under:
+
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International  
+`CC BY-NC-SA 4.0`
+
+Applies to:
+
+- hardware manufacturing outputs
+- schematic exports
+- BOM files
+- mechanical exports
+- README and other project documentation
+- images, diagrams, and descriptive project materials in this repository
+
+You are free to:
+
+- share the material
+- adapt and remix the material
+
+Under the following terms:
+
+- Attribution: you must give appropriate credit
+- NonCommercial: you may not use the material for commercial purposes
+- ShareAlike: derivatives must be distributed under the same license
+
+Full license text:
+
+- https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Notes:
+
+- This license notice is intended for project materials and hardware-related deliverables, not for the firmware source code.
+- Firmware source code is licensed separately under `LICENSE-CODE`.

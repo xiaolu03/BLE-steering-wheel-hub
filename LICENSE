@@ -1,0 +1,13 @@
+# License Overview
+
+This repository uses a split-license model:
+
+- Software source code under `src/`, `include/`, `lib/`, `test/`, and `platformio.ini` is licensed under the MIT License.
+- Hardware deliverables, manufacturing outputs, mechanical exports, and project documentation are licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (`CC BY-NC-SA 4.0`), unless otherwise stated.
+
+See:
+
+- `LICENSE-CODE`
+- `LICENSE-HARDWARE`
+
+Some structural ideas, enclosure references, and outline inspiration are attributed in `README.md`. Attribution of inspiration does not imply that third-party source files are relicensed here unless they are explicitly included in this repository.

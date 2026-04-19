@@ -372,7 +372,7 @@ $pio = "$env:USERPROFILE\.platformio\penv\Scripts\platformio.exe"
 
 ## 🙏 致谢与说明 (Credits)
 
-- 结构与方向盘 Hub 设计思路参考了开源 Sim Racing 社区已有方案
+- 外壳设计思路、部分结构布局以及 PCB 轮廓设计受开源项目 **TiHub V2 by Tinybox** 启发：`https://oshwhub.com/tinybox/tihubv2`
 - 感谢 `Adafruit TinyUSB`、`Bluefruit nRF52`、`PlatformIO` 等开源工具链
 - 本项目当前更适合作为一个**持续迭代中的软硬件一体化工程样机**来看待，而不是已经定版量产的商业产品
 
@@ -380,3 +380,15 @@ $pio = "$env:USERPROFILE\.platformio\penv\Scripts\platformio.exe"
 
 - 我不仅实现了一个 BLE 方向盘 Hub
 - 我也把它拆成了可以维护、调试、迭代和继续扩展的系统
+
+## 📜 许可说明 (License)
+
+本仓库采用分离许可策略：
+
+- 代码部分：MIT License，见 [LICENSE-CODE](LICENSE-CODE)
+- 硬件制造文件、机械导出文件与文档：`CC BY-NC-SA 4.0`，见 [LICENSE-HARDWARE](LICENSE-HARDWARE)
+
+这样处理的目的很直接：
+
+- 固件代码保持开放，便于学习、移植和继续开发
+- 硬件与文档部分保留署名、非商业和相同方式共享约束
