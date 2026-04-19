@@ -1,9 +1,9 @@
-# Mechanical
+# 机械文件
 
-This directory stores versioned mechanical exports for the wheel hub enclosure and related printed parts.
+本目录用于存放方向盘 Hub 外壳及相关结构件的版本化机械导出文件。
 
-## Current package
+## 当前发布包
 
 - `release-2026-04-20/hub-shell.3mf`
 
-The current repository snapshot includes the released export used for fit and print validation. Additional source CAD files can be added later in parallel with the exported package.
+当前仓库收录的是用于结构验证和打印流转的导出文件。后续如果补充 CAD 源文件，建议与导出包并列管理。

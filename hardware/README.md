@@ -1,15 +1,15 @@
-# Hardware
+# 硬件文件
 
-This directory stores versioned hardware release packages for the wheel hub PCB.
+本目录用于存放方向盘 Hub PCB 的版本化硬件发布包。
 
-## Included in the current release
+## 当前版本包含
 
-- BOM spreadsheet
-- schematic PDF
-- Gerber and drill outputs for fabrication
+- BOM 表
+- 原理图 PDF
+- 制板所需的 Gerber 与钻孔文件
 
-## Current package
+## 当前发布包
 
 - `release-2026-04-20/`
 
-This repository currently contains manufacturing outputs rather than full source CAD project files. If source PCB files are added later, they should live in a separate versioned source directory alongside the release packages.
+当前仓库收录的是制造输出文件，而不是完整的 PCB CAD 源工程。如果后续补充源文件，建议与现有发布包并列放在单独的版本化目录下。

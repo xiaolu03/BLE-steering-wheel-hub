@@ -1,19 +1,19 @@
-# Changelog
+# 更新记录
 
 ## 2026-04-20
 
-- packaged the repository for public release
-- added versioned hardware manufacturing outputs
-- added versioned mechanical export package
-- documented firmware environments, hardware architecture, and current limitations
-- kept the current daily-use firmware behavior explicit, including masked 7-way directional and push inputs
+- 按公开发布标准整理仓库结构
+- 增加版本化的硬件制造输出文件
+- 增加版本化的机械导出文件
+- 补充固件环境、硬件架构与当前限制的文档说明
+- 明确保留当前日用固件对 7-way 方向与按压输入的屏蔽策略
 
-## Earlier Prototype Work
+## 更早期的原型开发内容
 
-- implemented hardware test firmware for bring-up
-- added battery ADC sampling and BLE Battery Service reporting
-- added direct GPIO input scan with debounce
-- added dual 74HC165 scan and signal decoding
-- added left and right rotary encoder pulse handling
-- added BLE HID gamepad integration
-- added inactivity timeout and System OFF wake-up
+- 实现硬件测试固件用于上电联调
+- 增加电池 ADC 采样与 BLE 电池服务上报
+- 增加直连 GPIO 输入扫描与去抖
+- 增加双 74HC165 读取与信号解析
+- 增加左右编码器脉冲按钮处理
+- 增加 BLE HID Gamepad 集成
+- 增加空闲超时与 System OFF 唤醒逻辑

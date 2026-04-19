@@ -1,31 +1,31 @@
 # BLE Steering Wheel Hub
 
-BLE steering wheel hub for an OpenFFB direct-drive base, built around an nRF52840 SuperMini / Nice!Nano V2 compatible module.
+这是一个面向 OpenFFB 直驱基座的无线方向盘 Hub 项目，核心基于 `nRF52840 SuperMini` / `Nice!Nano V2` 兼容开发板实现。
 
-This project focuses on the wheel-side electronics and firmware: a battery-powered BLE HID gamepad, a dual-board input architecture, shift-register expansion for the right-side button cluster, battery monitoring, and low-power management. The repository also includes the current manufacturing package for the PCB and the latest enclosure export used for mechanical validation.
+项目重点在于方向盘侧电子与固件集成，包括 BLE HID 游戏手柄通信、双板输入架构、74HC165 按键扩展、电池采样与低功耗管理。仓库同时收录了当前版本的 PCB 制造文件与机械外壳导出文件，便于完整展示从原型验证到可日常使用样机的工程过程。
 
-## Project Summary
+## 项目概述
 
-- `MCU`: nRF52840 SuperMini, using the Nice!Nano-compatible PlatformIO support package
-- `Wireless protocol`: BLE HID Gamepad
-- `Power`: single-cell 3.7 V / 4.2 V Li-ion or LiPo battery
-- `Architecture`: dual-board wheel hub
-- `Left board`: MCU + direct GPIO inputs
-- `Right board`: two cascaded 74HC165 shift registers returning button states over SPI
+- `MCU`：nRF52840 SuperMini，使用 Nice!Nano 兼容的 PlatformIO 支持包
+- `无线协议`：BLE HID Gamepad
+- `供电`：单节 `3.7V` 标称、`4.2V` 满充的锂电池或锂聚合物电池
+- `系统架构`：双板式方向盘 Hub
+- `左板`：焊接 MCU，负责本地直连按键读取与 BLE 主控
+- `右板`：不焊 MCU，通过两片级联 `74HC165` 将右侧输入经 SPI 回传到左板
 
-## Current Status
+## 当前状态
 
-The repository is in a usable prototype state:
+当前仓库对应的是一个可构建、可烧录、可日常测试使用的原型版本：
 
-- BLE gamepad firmware builds and uploads from PlatformIO
-- battery voltage is sampled and reported through the BLE Battery Service
-- left-side direct buttons, left rotary encoder, right-side front buttons, and both paddles are integrated
-- right-side 7-way rotary encoder is exposed as pulse buttons
-- system idle timeout and System OFF wake-up are implemented
+- PlatformIO 下可直接编译并上传 BLE Gamepad 固件
+- 电池电压可通过 ADC 采样，并通过 BLE Battery Service 上报
+- 左侧直连按钮、左侧编码器、右侧前面板按钮以及双拨片已完成集成
+- 右侧 7-way 的旋转编码器功能已作为脉冲按钮接入
+- 空闲超时休眠与 System OFF 唤醒逻辑已实现
 
-The current daily-use firmware intentionally masks the 7-way directional and center-push inputs while keeping rotary behavior enabled. That choice reflects the present hardware validation state and is left explicit in firmware rather than hidden in documentation.
+当前 `daily-use` 固件中，右侧 `7-way` 的 `上/下/左/右/按压` 输入被显式屏蔽，仅保留其旋转编码器功能。这是基于当前硬件验证状态做出的工程性取舍，而不是文档层面的省略。
 
-## Repository Layout
+## 仓库结构
 
 ```text
 .
@@ -43,26 +43,26 @@ The current daily-use firmware intentionally masks the 7-way directional and cen
 `-- README.md
 ```
 
-## Firmware Highlights
+## 固件特性
 
-- direct GPIO scan for the left-side buttons and paddle
-- SPI scan of dual 74HC165 devices for the right-side inputs
-- pulse-button abstraction for both rotary encoders
-- BLE HID gamepad report packing for 24 logical buttons
-- BLE UART debug channel for field validation
-- battery sampling via ADC on `P0.31` through a `1M + 1M` divider
-- inactivity timeout with BLE shutdown and System OFF entry
-- multi-pin wake-up from the left-side direct inputs
+- 左侧直连按键与拨片的 GPIO 扫描
+- 右侧双 `74HC165` 级联输入的 SPI 读取与解析
+- 左右两个旋转编码器的脉冲按钮抽象
+- 基于 BLE HID 的 24 个逻辑按键打包
+- 基于 BLE UART 的联调与诊断接口
+- `P0.31` 经 `1M + 1M` 分压后的电池电压采样
+- 空闲超时后关闭蓝牙并进入 System OFF
+- 左侧直连输入作为多唤醒源
 
-## Build Targets
+## 构建环境
 
-`platformio.ini` provides three environments:
+`platformio.ini` 当前提供三个环境：
 
-- `hub`: daily-use firmware
-- `hub_debug`: same firmware with more verbose debug behavior
-- `hwtest`: hardware validation firmware for bring-up
+- `hub`：日常使用固件
+- `hub_debug`：带更多调试输出的日常固件
+- `hwtest`：硬件联调用测试固件
 
-Typical commands:
+常用命令：
 
 ```powershell
 $pio = "$env:USERPROFILE\.platformio\penv\Scripts\platformio.exe"
@@ -70,39 +70,39 @@ $pio = "$env:USERPROFILE\.platformio\penv\Scripts\platformio.exe"
 & "$pio" run -e hub -t upload --upload-port COM6
 ```
 
-## Hardware Package
+## 硬件文件
 
-The current hardware release contains:
+当前硬件发布包包含：
 
-- schematic PDF
-- BOM spreadsheet
-- Gerber and drill outputs for fabrication
+- 原理图 PDF
+- BOM 表
+- Gerber 与钻孔文件
 
-These files are stored under [hardware/README.md](hardware/README.md) and versioned by release date to keep manufacturing outputs reproducible.
+这些内容位于 [hardware/README.md](hardware/README.md) 所描述的版本化目录中，便于保留可追溯的制板输出。
 
-## Mechanical Package
+## 机械文件
 
-The current mechanical release contains the latest wheel-side shell export in `3mf` format for fit checking and printing workflow handoff.
+当前机械发布包包含最新的方向盘外壳 `3mf` 导出文件，用于结构验证、打印与装配适配。
 
-See [mechanical/README.md](mechanical/README.md) for the package structure.
+目录说明见 [mechanical/README.md](mechanical/README.md)。
 
-## Technical Notes
+## 技术说明
 
-- NFC pins `P0.09` and `P0.10` are configured for GPIO use through `CONFIG_NFCT_PINS_AS_GPIOS`
-- TinyUSB and Bluefruit initialization order is handled in firmware setup
-- the shift-register read path latches inputs through `PL` before SPI transfer
-- battery percentage is currently derived from a simple voltage-based mapping and should be treated as an estimate, not a fuel gauge
+- `P0.09` 与 `P0.10` 作为 NFC 默认复用脚，已通过 `CONFIG_NFCT_PINS_AS_GPIOS` 切换为 GPIO
+- 固件中已处理 TinyUSB 与 Bluefruit 在 nRF52 平台上的初始化顺序
+- `74HC165` 读取前先通过 `PL` 进行锁存，再执行 SPI 传输
+- 当前电池百分比仍采用基于电压的简化估算模型，应视为近似值而非精准电量计
 
-## Roadmap
+## 后续计划
 
-Planned next steps are straightforward and hardware-driven:
+后续工作会集中在下一版硬件与功能完善：
 
-- correct the known PCB footprint/package mistakes in the next board revision
-- complete and validate the wireless charging path
-- add addressable LED support
-- add OLED display support
-- revisit the 7-way directional input path after the next hardware revision
+- 修正 PCB 中已知的封装与封装映射错误
+- 完善并验证无线充电方案
+- 增加 LED 支持
+- 增加 OLED 屏幕支持
+- 在下一版硬件基础上继续完善 7-way 方向输入
 
-## Development Approach
+## 项目定位
 
-This repository is intentionally documented as an engineering project rather than a marketing artifact. The goal is to show the real integration work involved in taking a custom steering wheel hub from bring-up to a stable daily-use prototype: embedded firmware, power behavior, manufacturable PCB output, and enclosure iteration.
+这个仓库按工程项目而不是宣传项目来整理。目标不是把原型描述成成品，而是清楚展示一个自定义无线方向盘 Hub 从硬件打样、固件联调到可运行样机的完整实现过程：嵌入式固件、输入系统、低功耗、电池管理、制造输出与机械迭代。
