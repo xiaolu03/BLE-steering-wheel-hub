@@ -1,0 +1,14 @@
+;TYPE=NON_PLATED
+;Layer: NPTH_Through
+;EasyEDA Pro v3.2.69, 2026-04-20 03:18:02
+;Gerber Generator version 0.3
+M48
+METRIC,LZ,0000.00000
+;Hole size 1 = 1.30002 METRIC
+T01C1.30002
+%
+G05
+G90
+T01
+X16.85322Y-76.49181
+M30

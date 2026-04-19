@@ -484,14 +484,11 @@ void applyRightRaw(const bool raw[kRStateCount], const uint32_t now, bool& chang
 }
 
 void buildRightRawNormalized(const ShiftSignals& signals, bool raw[kRStateCount]) {
-  // Current 7-way wiring reports DOWN and PUSH on the same physical pattern.
-  // Keep DOWN, drop PUSH, and derive DOWN from "action line only" condition.
-  const bool downDerived = signals.press && !signals.up && !signals.left && !signals.right;
-
-  raw[kRUp] = signals.up;
-  raw[kRDown] = downDerived;
-  raw[kRLeft] = signals.left;
-  raw[kRRight] = signals.right;
+  // Mask 7-way directional/push keys: keep only encoder A/B rotation behavior.
+  raw[kRUp] = false;
+  raw[kRDown] = false;
+  raw[kRLeft] = false;
+  raw[kRRight] = false;
   raw[kRPress] = false;
   raw[kRPaddle] = !signals.paddle;
   raw[kRBtn1] = signals.btn1;
